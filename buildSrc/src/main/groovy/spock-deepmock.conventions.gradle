@@ -97,14 +97,6 @@ pluginManager.withPlugin('maven-publish') {
         pluginManager.apply 'net.ltgt.nullaway'
         pluginManager.apply 'info.solidsoft.pitest'
 
-        // The lint rules are published as snapshots only. The content filter keeps every other dependency on Maven
-        // Central.
-        project.repositories.maven {
-            url = 'https://central.sonatype.com/repository/maven-snapshots/'
-            mavenContent { snapshotsOnly() }
-            content { includeGroup 'io.github.joke.lint' }
-        }
-
         dependencies {
             annotationProcessor 'io.github.joke.jspecify:processor:2.0.0'
             compileOnly 'org.jspecify:jspecify'
@@ -134,7 +126,7 @@ pluginManager.withPlugin('pmd') {
     }
     dependencies {
         pmd 'net.sourceforge.pmd:pmd-dist:7.26.0'
-        pmd 'io.github.joke.lint:pmd-rules:1.0.0-20261215.141713-18'
+        pmd 'io.github.joke.lint:pmd-rules:1.0.0'
     }
 }
 
@@ -151,7 +143,7 @@ pluginManager.withPlugin('codenarc') {
     }
     dependencies {
         codenarc 'org.codenarc:CodeNarc:4.0.0'
-        codenarc 'io.github.joke.lint:codenarc-rules:1.0.0-20261009.181420-3'
+        codenarc 'io.github.joke.lint:codenarc-rules:1.0.0'
     }
 }
 

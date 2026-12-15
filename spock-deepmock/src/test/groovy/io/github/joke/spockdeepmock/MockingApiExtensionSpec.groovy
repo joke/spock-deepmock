@@ -1,7 +1,6 @@
 package io.github.joke.spockdeepmock
 
 import org.spockframework.runtime.InvalidSpecException
-import spock.lang.Shared
 import spock.lang.Specification
 import spock.lang.Tag
 import spock.mock.MockingApi
@@ -11,12 +10,11 @@ class MockingApiExtensionSpec extends Specification {
 
     static Closure block = { }
 
-    @Shared
-    MockingApi api = Mock()
-
     def "every overload rejects a call that the compiler did not rewrite"() {
+        MockingApi api = Mock()
+
         when:
-        attempt()
+        attempt(api)
 
         then:
         thrown(InvalidSpecException)
@@ -24,22 +22,22 @@ class MockingApiExtensionSpec extends Specification {
 
         where:
         attempt << [
-            { MockingApiExtension.DeepMock(api) },
-            { MockingApiExtension.DeepMock(api, [name: 'x']) },
-            { MockingApiExtension.DeepMock(api, String) },
-            { MockingApiExtension.DeepMock(api, [name: 'x'], String) },
-            { MockingApiExtension.DeepMock(api, block) },
-            { MockingApiExtension.DeepMock(api, [name: 'x'], block) },
-            { MockingApiExtension.DeepMock(api, String, block) },
-            { MockingApiExtension.DeepMock(api, [name: 'x'], String, block) },
-            { MockingApiExtension.GroovyDeepMock(api) },
-            { MockingApiExtension.GroovyDeepMock(api, [name: 'x']) },
-            { MockingApiExtension.GroovyDeepMock(api, String) },
-            { MockingApiExtension.GroovyDeepMock(api, [name: 'x'], String) },
-            { MockingApiExtension.GroovyDeepMock(api, block) },
-            { MockingApiExtension.GroovyDeepMock(api, [name: 'x'], block) },
-            { MockingApiExtension.GroovyDeepMock(api, String, block) },
-            { MockingApiExtension.GroovyDeepMock(api, [name: 'x'], String, block) },
+            { MockingApi mocking -> MockingApiExtension.DeepMock(mocking) },
+            { MockingApi mocking -> MockingApiExtension.DeepMock(mocking, [name: 'x']) },
+            { MockingApi mocking -> MockingApiExtension.DeepMock(mocking, String) },
+            { MockingApi mocking -> MockingApiExtension.DeepMock(mocking, [name: 'x'], String) },
+            { MockingApi mocking -> MockingApiExtension.DeepMock(mocking, block) },
+            { MockingApi mocking -> MockingApiExtension.DeepMock(mocking, [name: 'x'], block) },
+            { MockingApi mocking -> MockingApiExtension.DeepMock(mocking, String, block) },
+            { MockingApi mocking -> MockingApiExtension.DeepMock(mocking, [name: 'x'], String, block) },
+            { MockingApi mocking -> MockingApiExtension.GroovyDeepMock(mocking) },
+            { MockingApi mocking -> MockingApiExtension.GroovyDeepMock(mocking, [name: 'x']) },
+            { MockingApi mocking -> MockingApiExtension.GroovyDeepMock(mocking, String) },
+            { MockingApi mocking -> MockingApiExtension.GroovyDeepMock(mocking, [name: 'x'], String) },
+            { MockingApi mocking -> MockingApiExtension.GroovyDeepMock(mocking, block) },
+            { MockingApi mocking -> MockingApiExtension.GroovyDeepMock(mocking, [name: 'x'], block) },
+            { MockingApi mocking -> MockingApiExtension.GroovyDeepMock(mocking, String, block) },
+            { MockingApi mocking -> MockingApiExtension.GroovyDeepMock(mocking, [name: 'x'], String, block) },
         ]
     }
 
