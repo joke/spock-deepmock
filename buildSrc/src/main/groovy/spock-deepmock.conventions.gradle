@@ -134,7 +134,7 @@ pluginManager.withPlugin('pmd') {
     }
     dependencies {
         pmd 'net.sourceforge.pmd:pmd-dist:7.26.0'
-        pmd 'io.github.joke.lint:pmd-rules:1.0.0-20261009.181420-3'
+        pmd 'io.github.joke.lint:pmd-rules:1.0.0-20261215.141713-18'
     }
 }
 
